@@ -1,0 +1,6 @@
+# Projet PHP APK
+.env
+*.log
+*.tmp
+.DS_Store
+vendor/
