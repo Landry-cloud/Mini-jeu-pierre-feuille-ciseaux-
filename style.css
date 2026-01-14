@@ -1,0 +1,335 @@
+/* Variables CSS simplifiées */
+:root {
+    --bleu-principal: #3b82f6;
+    --vert: #10b981;
+    --rouge: #ef4444;
+    --fond-noir: #111827;
+    --fond-carte: #1f2937;
+    --texte-blanc: #f9fafb;
+    --texte-gris: #9ca3af;
+    --bords-arrondis: 12px;
+    --transition: all 0.2s ease;
+    --ombre: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Réinitialisation */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Polices simples */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: var(--texte-blanc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Conteneur plus petit */
+.conteneur {
+    width: 100%;
+    max-width: 400px; /* Réduit de 500px à 400px */
+}
+
+/* Carte simplifiée - SANS EFFET 3D */
+.carte {
+    background: var(--fond-carte);
+    padding: 30px 25px; /* Réduit le padding */
+    border-radius: var(--bords-arrondis);
+    box-shadow: var(--ombre);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Titre plus petit */
+.titre {
+    font-size: 1.8rem; /* Réduit de 2.5rem */
+    font-weight: 600;
+    margin-bottom: 25px; /* Réduit de 40px */
+    color: var(--texte-blanc);
+}
+
+.titre span {
+    color: var(--bleu-principal);
+}
+
+/* Scores */
+.scores {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px; /* Réduit */
+    padding: 15px; /* Réduit */
+    background: rgba(31, 41, 55, 0.8);
+    border-radius: 10px;
+}
+
+.joueur, .ordinateur {
+    text-align: center;
+    flex: 1;
+}
+
+.label-score {
+    font-size: 0.8rem;
+    color: var(--texte-gris);
+    margin-bottom: 5px;
+}
+
+.valeur-score {
+    font-size: 2rem; /* Réduit de 2.5rem */
+    font-weight: 600;
+    color: var(--texte-blanc);
+}
+
+.separateur {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--bleu-principal);
+    margin: 0 15px;
+}
+
+/* Choix - disposition modifiée */
+.choix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px; /* Espacement réduit */
+    margin-bottom: 20px;
+}
+
+/* Boutons de choix simplifiés - SANS SURVOL COMPLEXE */
+.bouton-choix {
+    background: rgba(31, 41, 55, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 18px 10px; /* Réduit */
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--texte-blanc);
+}
+
+/* Survol simple sans transformation */
+.bouton-choix:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--bleu-principal);
+}
+
+.bouton-choix:active {
+    transform: scale(0.98); /* Légère pression au clic seulement */
+}
+
+.icone-choix {
+    font-size: 2.2rem; /* Réduit de 3rem */
+    margin-bottom: 8px;
+}
+
+/* Boutons d'action */
+.boutons-action {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.bouton {
+    flex: 1;
+    padding: 12px; /* Réduit */
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.bouton-rejouer {
+    background: rgba(55, 65, 81, 0.8);
+    color: var(--texte-blanc);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bouton-rejouer:hover {
+    background: rgba(75, 85, 99, 0.8);
+}
+
+.bouton-reset {
+    background: var(--bleu-principal);
+    color: white;
+}
+
+.bouton-reset:hover {
+    background: #2563eb;
+}
+
+/* Zone de résultat */
+.resultat-zone {
+    margin-top: 20px;
+    padding: 20px; /* Réduit */
+    background: rgba(31, 41, 55, 0.8);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.titre-resultat {
+    font-size: 1.1rem;
+    color: var(--texte-blanc);
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.affichage-choix {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.choix-joueur, .choix-ordinateur {
+    text-align: center;
+    padding: 15px;
+    background: rgba(31, 41, 55, 0.6);
+    border-radius: 8px;
+    flex: 1;
+}
+
+.label-choix {
+    font-size: 0.8rem;
+    color: var(--texte-gris);
+    margin-bottom: 8px;
+}
+
+.valeur-choix {
+    font-size: 1.5rem; /* Réduit */
+    font-weight: 600;
+}
+
+.vs {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--bleu-principal);
+    margin: 0 15px;
+}
+
+/* Message final */
+.message-final {
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.1rem; /* Réduit */
+    font-weight: 600;
+}
+
+.message-final.victoire {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--vert);
+    color: var(--vert);
+}
+
+.message-final.defaite {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--rouge);
+    color: var(--rouge);
+}
+
+.message-final.egalite {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--bleu-principal);
+    color: var(--bleu-principal);
+}
+
+/* Statistiques en bas */
+.stats {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: var(--texte-gris);
+    font-size: 0.8rem;
+}
+
+.stat i {
+    font-size: 1.2rem;
+    color: var(--bleu-principal);
+    margin-bottom: 5px;
+}
+
+/* Suppression des animations complexes */
+/* Supprimé: @keyframes apparition, lueur, secousse, pulse, rotation */
+
+/* Animation simple pour le résultat */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.resultat-zone {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .conteneur {
+        max-width: 100%;
+        padding: 10px;
+    }
+    
+    .carte {
+        padding: 20px 15px;
+    }
+    
+    .titre {
+        font-size: 1.5rem;
+    }
+    
+    .choix {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    
+    .bouton-choix {
+        padding: 15px 8px;
+        font-size: 0.9rem;
+    }
+    
+    .icone-choix {
+        font-size: 1.8rem;
+    }
+    
+    .boutons-action {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .affichage-choix {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .vs {
+        margin: 10px 0;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
